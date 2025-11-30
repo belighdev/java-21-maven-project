@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeAll;
 
 public class HelloCmdTest extends AbstractHelloTest {
@@ -32,9 +32,12 @@ public class HelloCmdTest extends AbstractHelloTest {
     output = new String(cmdRun.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
   }
 
-  private static List<String> prefaceArgsWithCmd(final String[] args) throws IOException {
+  private static List<String> prefaceArgsWithCmd(final String[] args) {
     final String cmd = "./hello";
-    return Stream.concat(Stream.of(cmd), Arrays.stream(args)).toList();
+    final List<String> result = new ArrayList<>(args.length + 1);
+    result.add(cmd);
+    Collections.addAll(result, args);
+    return result;
   }
 
   @Override
